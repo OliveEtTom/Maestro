@@ -17,7 +17,9 @@ class IntArray(object):
         return lib.sizeIntArray(self.__handle)
 
     def __getitem__(self, index: int):
-        return lib.atIntArray(self.__handle, index)
+        res = lib.atIntArray(self.__handle, index)
+        if lib.lastError() != 0: throw("tmp")
+        return res
 
     def __setitem__(self, index: int, value: int):
         lib.setAtIntArray(self.__handle, index, value) 

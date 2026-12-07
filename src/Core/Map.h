@@ -56,6 +56,12 @@ public:
         if (!node) return defaultValue;
         return node->m_value;
     }
+
+    bool contains(const K& key) {
+        std::shared_ptr<MapNode> parentNode = nullptr;
+        std::shared_ptr<MapNode> node = findNode(m_root, key, &parentNode);
+        return node != nullptr;
+    }
 private:
     void insert(std::shared_ptr<MapNode> node, const K& key, const V& value) {
         if (key < node->m_key) {

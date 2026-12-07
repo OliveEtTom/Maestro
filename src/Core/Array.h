@@ -78,6 +78,9 @@ public:
     }
 
     T & operator[](size_t index) const {
+        if (index >= m_size) {
+            throw std::out_of_range("index out of range");
+        }
         return m_rawArray[index];
     }
 

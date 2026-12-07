@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.13)
 add_library(PythonWrapper SHARED 
-    ArrayWrapper.cpp)
+    ErrorWrapper.cpp
+    ArrayWrapper.cpp
+    MapWrapper.cpp)
 target_include_directories(PythonWrapper PUBLIC .)
 target_link_libraries(PythonWrapper PRIVATE Core)
 target_include_directories(PythonWrapper PRIVATE "src/Core")
