@@ -1,3 +1,4 @@
+#pragma once
 #include "Event.h"
 #include <string>
 class TcpMessageReceivedEvent : public Event {

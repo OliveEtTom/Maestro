@@ -3,6 +3,7 @@ class Event {
 public:
     enum Type {
         MessageReceived,
+        ClientAccepted,
         User = 256
     };
     virtual ~Event() = default;

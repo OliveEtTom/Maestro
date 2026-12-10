@@ -17,9 +17,10 @@ public:
     void start();
     void stop();
 
-    boost::asio::awaitable<void> accept();
+    boost::asio::awaitable<std::shared_ptr<TcpClient>> accept();
 
     unsigned short port() const;
+    bool isOpen() const;
 
 private:
     boost::asio::awaitable<void> acceptLoop();

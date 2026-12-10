@@ -39,14 +39,13 @@ void TcpServer::stop()
     m_acceptor.close(ec);
 }
 
-boost::asio::awaitable<void> TcpServer::accept() {
+boost::asio::awaitable<std::shared_ptr<TcpClient>> TcpServer::accept() {
     tcp::socket socket(m_executor);
     co_await m_acceptor.async_accept(
         socket,
         asio::use_awaitable);
 
-    std::shared_ptr<TcpClient> client = std::make_shared<TcpClient>(std::move(socket));
-    m_clients.push_back(client);
+    co_return std::make_shared<TcpClient>(std::move(socket));
 }
 
 asio::awaitable<void>
@@ -70,12 +69,16 @@ TcpServer::run(std::shared_ptr<TcpServer> self)
 asio::awaitable<void> TcpServer::acceptLoop()
 {
     while (m_acceptor.is_open()) {
-        co_await accept();
+        std::shared_ptr<TcpClient> client = co_await accept();
         asio::co_spawn(
             m_executor,
-            handleClient(*m_clients.end()),
+            handleClient(client),
             asio::detached);
     }
+}
+
+bool TcpServer::isOpen() const {
+    return m_acceptor.is_open();
 }
 
 asio::awaitable<void>
@@ -93,7 +96,6 @@ TcpServer::handleClient(std::shared_ptr<TcpClient> client)
         }
     }
     catch (const boost::system::system_error&) {
-        // The client disconnected or the connection failed.
-        // This handler ends without affecting other clients.
+        m_clients.remove(client);
     }
 }

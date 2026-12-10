@@ -1,3 +1,4 @@
+#pragma once
 #include "Queue.h"
 #include <mutex>
 #include <condition_variable>

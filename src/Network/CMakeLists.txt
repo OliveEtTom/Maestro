@@ -9,8 +9,10 @@ set(CMAKE_CXX_FLAGS "-O2 -g -Wall -Wextra -pedantic")
 find_package(Boost REQUIRED COMPONENTS system)
 
 add_library(Network SHARED 
-    TcpClient.cpp TcpServer.cpp IpAddress.cpp TcpMessageReceivedEvent.cpp TcpEventListener.cpp)
-target_link_libraries(Network PRIVATE Events)
+    TcpClient.cpp TcpServer.cpp IpAddress.cpp 
+    TcpMessageReceivedEvent.cpp TcpEventListener.cpp
+    TcpClientAcceptedEvent.cpp)
+target_link_libraries(Network PRIVATE Core Events)
 target_include_directories(Network PUBLIC . src/Events)
 
 add_executable(Server server.cpp) 

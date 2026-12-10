@@ -1,5 +1,4 @@
 #pragma once
-
 #include "ITcpClient.h"
 #include <memory>
 

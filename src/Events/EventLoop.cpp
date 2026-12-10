@@ -2,35 +2,34 @@
 #include "IEventListener.h"
 
 void EventLoop::addEvent(std::shared_ptr<Event> event) {
-    m_events.push(event);
+    m_eventManager->addEvent(event);
 }
 
 void EventLoop::addEventListener(std::shared_ptr<IEventListener> eventListener) {
-    m_listeners.append(eventListener);
+    m_eventManager->addEventListener(eventListener);
+}
+
+
+void EventLoop::removeEventListener(std::shared_ptr<IEventListener> eventListener) {
+    m_eventManager->removeEventListener(eventListener);
 }
 
 void EventLoop::processEvents() {
-    std::shared_ptr<Event> event = m_events.pop();
-    for (auto it = m_listeners.begin(); it != m_listeners.end(); it++) {
-        it.value()->processEvent(event);
-        if (event->isAccepted()) break;
-    }
+    m_eventManager->processEvents();
 }
 
 void EventLoop::discardEvents() {
-    while (!m_events.isEmpty()) {
-        m_events.pop();
-    }
+    m_eventManager->discardEvents();
 }
 
 void EventLoop::start() {
     m_isRunning = true;
     while (m_isRunning) {
-        processEvents();
+        m_eventManager->processEvents();
     }
 }
 
 void EventLoop::stop() {
     m_isRunning = false;
-    discardEvents();
+    m_eventManager->discardEvents();
 }
